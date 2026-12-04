@@ -7,13 +7,17 @@
         content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
     <meta http-equiv="Content-Security-Policy"
         content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https://*.googleusercontent.com https://drive.google.com; connect-src 'self' blob: data: https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; frame-src 'self' blob: data:; media-src 'self' blob: mediastream:; object-src 'none'; base-uri 'self'; form-action 'self';">
-    <style id="antiClickjack">body { visibility: hidden !important; }</style>
+    <style id="antiClickjack">
+        body {
+            visibility: hidden !important;
+        }
+    </style>
     <script>
         if (window.self === window.top) {
             var acj = document.getElementById('antiClickjack');
             if (acj && acj.parentNode) acj.parentNode.removeChild(acj);
         } else {
-            try { window.top.location = window.self.location; } catch (e) {}
+            try { window.top.location = window.self.location; } catch (e) { }
         }
     </script>
     <title>SiBuk InSTal - Sistem Buku Induk Siswa Digital</title>
@@ -89,7 +93,8 @@
     </div>
     <!-- ===== END DESKTOP HYBRID TOOLBAR ===== -->
 
-    <div id="loginPage" class="hidden animate__animated animate__fadeIn" data-include="views/loginPage.html?v=20261204-mobile-scroll"></div>
+    <div id="loginPage" class="hidden animate__animated animate__fadeIn"
+        data-include="views/loginPage.html?v=20261204-mobile-scroll"></div>
 
     <div id="appPage" class="container-fluid hidden animate__animated animate__fadeIn">
         <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
@@ -259,9 +264,12 @@
 
 
                     <div id="view-dash" data-include="views/view-dash.html"></div>
-                    <div id="view-siswa" class="hidden" data-include="views/view-bukuinduk.html?v=20261202-sec-leger"></div>
-                    <div id="view-data-siswa" class="hidden" data-include="views/view-datasiswa.html?v=20261202-sec-leger"></div>
-                    <div id="view-leger-siswa" class="hidden" data-include="views/view-leger-siswa.html?v=20261202-sec-leger"></div>
+                    <div id="view-siswa" class="hidden" data-include="views/view-bukuinduk.html?v=20261202-sec-leger">
+                    </div>
+                    <div id="view-data-siswa" class="hidden"
+                        data-include="views/view-datasiswa.html?v=20261202-sec-leger"></div>
+                    <div id="view-leger-siswa" class="hidden"
+                        data-include="views/view-leger-siswa.html?v=20261202-sec-leger"></div>
                     <div id="view-klaper-siswa" class="hidden" data-include="views/view-klaper-siswa.html"></div>
 
 
@@ -286,8 +294,8 @@
                     <a href="javascript:void(0)" onclick="$('#mdlPrivacy').modal('show')"
                         class="text-decoration-none text-primary">Kebijakan Privasi &
                         Keamanan Data</a>&bull;
-                    Created by: <a href='https://www.sman15tebo.sch.id' rel='dofollow'
-                        style='color:blue; font-size: 11px;'>Pariyanto</a><br>
+                    Powered by: <a href='https://www.farypin-inovasiteknologi.com' rel='dofollow'
+                        style='color:blue; font-size: 11px;'>PT Farypin Inovasi Teknologi</a><br>
                     <span class="text-muted fw-bold" style="font-size: 10px;">App Version : 3.26.10</span>
                 </div>
 
@@ -876,7 +884,7 @@
                         <button type="button" class="btn btn-warning me-auto hidden fw-bold shadow-sm"
                             id="btnLihatNilai" style="display:none;"><i class="bi bi-table me-2"></i> Lihat
                             Transkrip/Leger</button>
-                      
+
                         <button type="button" class="btn btn-light border fw-bold" data-bs-dismiss="modal"
                             onclick="$('#mdlSiswa').modal('hide')">Tutup</button>
                         <button type="submit" id="btnSimpanSiswa"
@@ -1203,8 +1211,10 @@
                     <div class="d-flex align-items-center gap-2">
                         <i class="bi bi-file-earmark-pdf-fill fs-5"></i>
                         <div>
-                            <h5 class="modal-title fw-bold mb-0" id="pdfPreviewTitle" style="font-size: 1.05rem;">Pratinjau Dokumen PDF</h5>
-                            <small class="text-white-50" id="pdfPreviewSubTitle" style="font-size: 0.75rem;">Format Kertas Legal Landscape &
+                            <h5 class="modal-title fw-bold mb-0" id="pdfPreviewTitle" style="font-size: 1.05rem;">
+                                Pratinjau Dokumen PDF</h5>
+                            <small class="text-white-50" id="pdfPreviewSubTitle" style="font-size: 0.75rem;">Format
+                                Kertas Legal Landscape &
                                 Pratinjau Cetak Resmi</small>
                         </div>
                     </div>
@@ -1221,39 +1231,51 @@
                                         class="badge bg-success bg-opacity-10 text-success border border-success fw-bold px-2 py-1">
                                         <i class="bi bi-check-circle-fill me-1"></i> PDF Siap Dicetak
                                     </span>
-                                    <span class="badge bg-primary text-white fw-semibold" id="pdfPreviewBadgeFormat">Legal Landscape</span>
+                                    <span class="badge bg-primary text-white fw-semibold"
+                                        id="pdfPreviewBadgeFormat">Legal Landscape</span>
                                 </div>
 
                                 <!-- Kontrol Cepat Ganti Model & Tata Letak Buku Induk (Hanya muncul saat cetak Buku Induk) -->
-                                <div class="card border-primary border-opacity-25 bg-white shadow-sm rounded-3 p-3 mb-3 d-none" id="bukuIndukPreviewControls">
+                                <div class="card border-primary border-opacity-25 bg-white shadow-sm rounded-3 p-3 mb-3 d-none"
+                                    id="bukuIndukPreviewControls">
                                     <h6 class="fw-bold text-primary mb-2" style="font-size: 0.86rem;">
                                         <i class="bi bi-layout-split me-1"></i> Model & Tata Letak Buku Induk
                                     </h6>
                                     <div class="btn-group w-100 mb-2" role="group" aria-label="Pilih Model Buku Induk">
-                                        <button type="button" class="btn btn-sm btn-outline-primary fw-bold" id="btnPreviewOrientPortrait" onclick="switchBukuIndukPreviewOrientation('portrait')">
+                                        <button type="button" class="btn btn-sm btn-outline-primary fw-bold"
+                                            id="btnPreviewOrientPortrait"
+                                            onclick="switchBukuIndukPreviewOrientation('portrait')">
                                             <i class="bi bi-file-earmark-richtext me-1"></i>Tegak (1 Kolom)
                                         </button>
-                                        <button type="button" class="btn btn-sm btn-outline-primary fw-bold" id="btnPreviewOrientLandscape" onclick="switchBukuIndukPreviewOrientation('landscape')">
+                                        <button type="button" class="btn btn-sm btn-outline-primary fw-bold"
+                                            id="btnPreviewOrientLandscape"
+                                            onclick="switchBukuIndukPreviewOrientation('landscape')">
                                             <i class="bi bi-book me-1"></i>Miring (2 Kolom A–H)
                                         </button>
                                     </div>
                                     <div class="mb-2">
-                                        <label class="form-label small fw-bold text-secondary mb-1" style="font-size: 0.76rem;">Ukuran Kertas:</label>
-                                        <select id="selPreviewPaperBukuInduk" class="form-select form-select-sm" onchange="applyBukuIndukPreviewChange()">
+                                        <label class="form-label small fw-bold text-secondary mb-1"
+                                            style="font-size: 0.76rem;">Ukuran Kertas:</label>
+                                        <select id="selPreviewPaperBukuInduk" class="form-select form-select-sm"
+                                            onchange="applyBukuIndukPreviewChange()">
                                             <option value="f4">F4 / Folio (33 x 21.5 cm)</option>
                                             <option value="a4">A4 (29.7 x 21 cm)</option>
                                             <option value="legal">Legal (35.6 x 21.6 cm)</option>
                                         </select>
                                     </div>
                                     <div class="form-check form-switch mb-0" id="wrapPreviewKopLandscape">
-                                        <input class="form-check-input" type="checkbox" id="chkPreviewKopLandscape" onchange="applyBukuIndukPreviewChange()">
-                                        <label class="form-check-label small text-secondary" for="chkPreviewKopLandscape" style="font-size: 0.77rem;">
+                                        <input class="form-check-input" type="checkbox" id="chkPreviewKopLandscape"
+                                            onchange="applyBukuIndukPreviewChange()">
+                                        <label class="form-check-label small text-secondary"
+                                            for="chkPreviewKopLandscape" style="font-size: 0.77rem;">
                                             Tampilkan Kop & TTD Kepsek
                                         </label>
                                     </div>
                                     <div class="form-check form-switch mb-0 mt-1" id="wrapPreviewTte">
-                                        <input class="form-check-input" type="checkbox" id="chkPreviewTte" onchange="applyBukuIndukPreviewChange()">
-                                        <label class="form-check-label small text-secondary" for="chkPreviewTte" style="font-size: 0.77rem;">
+                                        <input class="form-check-input" type="checkbox" id="chkPreviewTte"
+                                            onchange="applyBukuIndukPreviewChange()">
+                                        <label class="form-check-label small text-secondary" for="chkPreviewTte"
+                                            style="font-size: 0.77rem;">
                                             Gunakan TTE QR Code
                                         </label>
                                     </div>
