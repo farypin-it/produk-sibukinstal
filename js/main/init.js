@@ -56,9 +56,6 @@ async function initApp() {
             $('#setAlamat').val(cachedConf.alamat_sekolah || '');
             $('#setTelp').val(cachedConf.telp_sekolah || '');
             $('#setEmail').val(cachedConf.email_sekolah || '');
-            if (cachedConf.email_pemulihan) {
-                $('#setEmailPemulihan').val(cachedConf.email_pemulihan);
-            }
             $('#setNamaAdmin').val(cachedConf.nama_admin || '');
             $('#setWeb').val(cachedConf.web_sekolah || '');
             const cLink = cachedConf.link_validasi || localStorage.getItem('setting_link_validasi') || '';
@@ -876,8 +873,8 @@ function nav(page, el, param) {
 
     if (page === 'settings') {
         renderSibukSOPSettings();
-        // Jika saat startup awal belum login (email_pemulihan disembunyikan), muat ulang pengaturan terautentikasi
-        if (!globalConf || globalConf.email_pemulihan === undefined) {
+        // Jika saat startup awal belum login (data privat disembunyikan), muat ulang pengaturan terautentikasi
+        if (!globalConf || globalConf.username_admin === undefined) {
             loadSettings();
         }
         if (typeof muatTampilanKeamananAkun === 'function') {
@@ -1736,9 +1733,6 @@ async function loadSettings() {
         $('#setTheme2').val(s.theme_color_2 || '#224abe');
         $('#setTheme3').val(s.theme_color_3 || '#1a202c');
         $('#setOpd').val(s.opd_dinas || ''); $('#setTelp').val(s.telp_sekolah || ''); $('#setEmail').val(s.email_sekolah || ''); $('#setWeb').val(s.web_sekolah || '');
-        if (s.email_pemulihan !== undefined) {
-            $('#setEmailPemulihan').val(s.email_pemulihan || '');
-        }
         const savedLink = s.link_validasi || localStorage.getItem('setting_link_validasi') || '';
         $('#setLinkValidasi').val(savedLink);
         window.linkValidasiPublik = savedLink;
@@ -1904,7 +1898,6 @@ function saveSettings(e) {
         opd_dinas: $('#setOpd').val(),
         telp_sekolah: $('#setTelp').val(),
         email_sekolah: $('#setEmail').val(),
-        email_pemulihan: ($('#setEmailPemulihan').val() || $('#setEmailPemulihanKeamanan').val() || (globalConf ? globalConf.email_pemulihan : '') || '').trim(),
         nama_admin: $('#setNamaAdmin').val(),
         web_sekolah: $('#setWeb').val(),
         link_validasi: ($('#setLinkValidasi').val() || (globalConf ? globalConf.link_validasi : '') || '').trim(),
@@ -1961,49 +1954,6 @@ window.saveLinkValidasiOnly = async function(e) {
     } catch (err) {
         $('#loader').addClass('hidden');
         showCoolAlert('Tersimpan Lokal', 'Link validasi publik tersimpan di perangkat ini: ' + val, 'info');
-    }
-};
-
-// Handler Khusus: Simpan Email Pemulihan Cadangan Sekolah
-window.saveEmailPemulihanOnly = async function(e) {
-    if (e && e.preventDefault) e.preventDefault();
-    const val = ($('#setEmailPemulihan').val() || '').trim();
-    if (val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
-        showCoolAlert('Format Email Salah', 'Masukkan alamat Email Pemulihan yang valid (contoh: nama@gmail.com).', 'warning');
-        return;
-    }
-    const emailSekolah = String($('#setEmail').val() || (globalConf && globalConf.email_sekolah) || '').trim().toLowerCase();
-    if (val && emailSekolah && val.toLowerCase() === emailSekolah) {
-        const lanjut = await Swal.fire({
-            title: 'Gunakan Email yang Berbeda?',
-            text: 'Email ini sama dengan Email Sekolah yang tampil publik di Helpdesk. Demi keamanan, disarankan memakai email pribadi Admin yang berbeda. Tetap simpan?',
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonText: 'Tetap Simpan',
-            cancelButtonText: 'Ubah Dulu'
-        });
-        if (!lanjut.isConfirmed) return;
-    }
-
-    $('#setEmailPemulihan').val(val);
-    if (typeof globalConf !== 'undefined' && globalConf) {
-        globalConf.email_pemulihan = val;
-    }
-
-    $('#loader').removeClass('hidden');
-    $('#loaderText').text('Menyimpan email pemulihan...');
-    try {
-        const res = await callAPI('saveSettings', { email_pemulihan: val });
-        $('#loader').addClass('hidden');
-        if (res && res.status === 'error') {
-            showCoolAlert('Gagal', res.message || 'Gagal menyimpan email pemulihan.', 'error');
-        } else {
-            showCoolAlert('Tersimpan', val ? ('Email pemulihan berhasil disimpan: ' + val) : 'Email pemulihan dikosongkan.', 'success');
-            if (typeof loadSettings === 'function') loadSettings();
-        }
-    } catch (err) {
-        $('#loader').addClass('hidden');
-        showCoolAlert('Gagal', (err && err.message) || 'Tidak dapat menyimpan email pemulihan.', 'error');
     }
 };
 
