@@ -13,7 +13,7 @@ const tenantConfig = {
     "sman5tebo": "https://script.google.com/macros/s/AKfycbyKtxhkCdB7j4j5ymbcZTO3wGFGPkLUth6REA7OK1cTEUpi7Lh3zghI7cTkvMF2Ssh6Dw/exec",
     "sman17tebo": "https://script.google.com/macros/s/AKfycbwfLI_MzsgsRLGkK4LpYJ0Q5nBQ8rWklEFDcfC5S4D-vckZWQuS4Nz5CEMgIwGJJw6x9A/exec",
     "sman19tebo": "https://script.google.com/macros/s/AKfycbwfO7WrgsCiGU9693fpsbiczVeSxHV1jdzp49jXOSsFXCW4b3S1RFq_yiSBV3_em0A9/exec",
-    "smkn1tebo": "https://sc",
+    "smkn1tebo": "https://script.google.com/macros/s/AKfycbzkaaaNT9z__nnK4pzvTLPUppRUzTqx-geobRvzuXCCudqFZsWwxXdPR4ngwdQWdPjc/exec",
     "smkn2tebo": "https://script.google.com/macros/s/AKfycbzlckDXPe_bod-KkVPJ6ir1N_Mi1gwVH_WQL87yZLzcZNBpIqXDF_dKMf-4EYE6xizg/exec",
     "smkn4tebo": "https://",
     "slbntebo": "https://",
