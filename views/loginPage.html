@@ -12,7 +12,8 @@
                 <div class="landing-hero-header">
                     <div class="landing-hero-logos" id="wrapHeroLogos">
                         <img id="heroLogoInstansi" class="hero-brand-logo hidden" alt="Logo Instansi">
-                        <img id="heroLogoSekolah" class="hero-brand-logo hidden" style="animation-delay: 0.5s;" alt="Logo Sekolah">
+                        <img id="heroLogoSekolah" class="hero-brand-logo hidden" style="animation-delay: 0.5s;"
+                            alt="Logo Sekolah">
                         <img id="heroLogoFallback" src="./icon.png" class="hero-brand-logo" alt="Logo Aplikasi">
                     </div>
                     <div class="landing-hero-titles">
@@ -76,7 +77,8 @@
                         <div class="fw-bold landing-alumni-title">
                             <i class="bi bi-bar-chart-line-fill me-1"></i> Grafik Sebaran Alumni per Tahun Lulus
                         </div>
-                        <span class="badge rounded-pill landing-alumni-badge" id="badgeTotalAngkatanLanding">Tren Angkatan</span>
+                        <span class="badge rounded-pill landing-alumni-badge" id="badgeTotalAngkatanLanding">Tren
+                            Angkatan</span>
                     </div>
                     <div class="landing-alumni-chart-wrap" id="listLandingAlumniTahun">
                         <div class="landing-alumni-empty">
@@ -96,7 +98,8 @@
                             <img id="landingLogoInstansi" class="floating-logo hidden">
                             <img id="landingLogoSekolah" class="floating-logo hidden" style="animation-delay: 0.5s;">
                         </div>
-                        <h6 class="text-uppercase fw-bold text-secondary mb-0 small" id="lblInstansiLanding">PEMERINTAH...</h6>
+                        <h6 class="text-uppercase fw-bold text-secondary mb-0 small" id="lblInstansiLanding">
+                            PEMERINTAH...</h6>
                         <h5 class="text-uppercase fw-bold text-dark mb-4" id="lblSekolahLanding">NAMA SEKOLAH</h5>
 
                         <img src="./icon.png" style="height: 80px;" class="mb-2">
@@ -115,19 +118,21 @@
                         </button>
                     </div>
                     <div class="text-center mt-4 mb-2 small text-secondary" style="width: 100%;">
-                        &copy; <span id="yearAppLanding"></span> SiBuk InSTal <span id="footSchoolLanding" class="fw-bold"></span>. Hak
+                        &copy; <span id="yearAppLanding"></span> SiBuk InSTal <span id="footSchoolLanding"
+                            class="fw-bold"></span>. Hak
                         Cipta Dilindungi.<br>
                         <a href="javascript:void(0)" onclick="$('#mdlPrivacy').modal('show')"
-                            class="text-decoration-none text-primary fw-bold" style="font-size: 11px;">Kebijakan Privasi</a> &bull;
-                        Created by: <a href='https://www.sman15tebo.sch.id' rel='dofollow'
-                            style='color:blue; font-size: 11px;'>Pariyanto</a><br>
-                        <span class="text-muted fw-bold" style="font-size: 10px;">App Version : 3.26.10</span>
+                            class="text-decoration-none text-primary fw-bold" style="font-size: 11px;">Kebijakan
+                            Privasi</a> &bull;
+                        Powered by: <a href='https://www.farypin-inovasiteknologi.com' rel='dofollow'
+                            style='color:blue; font-size: 11px;'>PT Farypin Inovasi Teknologi</a><br>
+                        <span class="text-muted fw-bold" style="font-size: 10px;">App Version : 3.26.12</span>
                     </div>
                 </div>
 
                 <div class="login-card position-relative hidden" id="viewLogin">
-                    <button class="btn btn-sm btn-light border shadow-sm position-absolute" style="top: 15px; left: 15px;"
-                        onclick="kembaliKeLanding()">
+                    <button class="btn btn-sm btn-light border shadow-sm position-absolute"
+                        style="top: 15px; left: 15px;" onclick="kembaliKeLanding()">
                         <i class="bi bi-arrow-left"></i> Kembali
                     </button>
 
@@ -157,7 +162,8 @@
                             </a>
                         </div>
 
-                        <button type="submit" class="btn btn-primary w-100 rounded-pill py-3 fw-bold shadow-sm bg-theme mb-2">MASUK
+                        <button type="submit"
+                            class="btn btn-primary w-100 rounded-pill py-3 fw-bold shadow-sm bg-theme mb-2">MASUK
                             APLIKASI</button>
                     </form>
 
@@ -174,13 +180,16 @@
                 <!-- HALAMAN KHUSUS UBAH PASSWORD BARU ADMIN (TERBUKA SAAT LINK DI EMAIL PEMULIHAN DIKLIK) -->
                 <div class="login-card position-relative hidden" id="viewResetPassAdmin">
                     <div class="text-center mb-3 mt-1">
-                        <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary bg-opacity-10 text-primary mb-2" style="width: 60px; height: 60px;">
+                        <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary bg-opacity-10 text-primary mb-2"
+                            style="width: 60px; height: 60px;">
                             <i class="bi bi-shield-lock-fill fs-2"></i>
                         </div>
                         <h5 class="text-uppercase fw-bold text-dark mb-1">Buat Password Baru</h5>
-                        <span class="badge bg-primary rounded-pill px-3 py-1 mb-1" id="lblRoleResetAdmin">Administrator Utama</span>
+                        <span class="badge bg-primary rounded-pill px-3 py-1 mb-1" id="lblRoleResetAdmin">Administrator
+                            Utama</span>
                         <div class="small fw-semibold text-primary mt-1" id="lblUsernameResetAdmin"></div>
-                        <small class="text-muted d-block mt-1" style="font-size: 0.78rem;">Masukkan password baru minimal 6 karakter untuk akun Anda.</small>
+                        <small class="text-muted d-block mt-1" style="font-size: 0.78rem;">Masukkan password baru
+                            minimal 6 karakter untuk akun Anda.</small>
                     </div>
 
                     <form onsubmit="submitPasswordBaruAdmin(event)">
@@ -189,23 +198,28 @@
                         <input type="hidden" id="hdnResetAdminUsername" value="">
 
                         <div class="form-floating mb-3 position-relative">
-                            <input type="password" id="newPassAdminReset" class="form-control rounded-pill px-4" placeholder="Password Baru" minlength="6" style="padding-right: 50px;" required>
+                            <input type="password" id="newPassAdminReset" class="form-control rounded-pill px-4"
+                                placeholder="Password Baru" minlength="6" style="padding-right: 50px;" required>
                             <label class="px-4">Password Baru</label>
                             <i class="bi bi-eye-slash" onclick="togglePass('newPassAdminReset', this)"
                                 style="position: absolute; right: 20px; top: 50%; transform: translateY(-50%); cursor: pointer; font-size: 1.2rem; z-index: 10; color: #6c757d;"></i>
                         </div>
 
                         <div class="form-floating mb-3 position-relative">
-                            <input type="password" id="confPassAdminReset" class="form-control rounded-pill px-4" placeholder="Ulangi Password Baru" minlength="6" style="padding-right: 50px;" required>
+                            <input type="password" id="confPassAdminReset" class="form-control rounded-pill px-4"
+                                placeholder="Ulangi Password Baru" minlength="6" style="padding-right: 50px;" required>
                             <label class="px-4">Ulangi Password Baru</label>
                             <i class="bi bi-eye-slash" onclick="togglePass('confPassAdminReset', this)"
                                 style="position: absolute; right: 20px; top: 50%; transform: translateY(-50%); cursor: pointer; font-size: 1.2rem; z-index: 10; color: #6c757d;"></i>
                         </div>
 
-                        <button type="submit" id="btnSubmitResetAdmin" class="btn btn-primary w-100 rounded-pill py-3 fw-bold shadow-sm bg-theme mb-2">
+                        <button type="submit" id="btnSubmitResetAdmin"
+                            class="btn btn-primary w-100 rounded-pill py-3 fw-bold shadow-sm bg-theme mb-2">
                             <i class="bi bi-check-circle-fill me-1"></i> SIMPAN PASSWORD BARU
                         </button>
-                        <button type="button" class="btn btn-sm btn-light border w-100 rounded-pill py-2 fw-semibold text-secondary" onclick="batalResetPasswordAdmin()">
+                        <button type="button"
+                            class="btn btn-sm btn-light border w-100 rounded-pill py-2 fw-semibold text-secondary"
+                            onclick="batalResetPasswordAdmin()">
                             Batal &amp; Kembali ke Login
                         </button>
                     </form>
