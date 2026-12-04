@@ -10,6 +10,7 @@ body {
     background: #f0f2f5;
     font-family: 'Segoe UI', sans-serif;
     overflow-x: hidden;
+    overflow-x: clip;
 }
 
 /* Mencegah zoom cubitan layar dan efek membal saat mentok */
@@ -38,6 +39,7 @@ textarea {
 /* LOGIN & THEME (BIRU BERGERAK & BAYANGAN) */
 #loginPage {
     min-height: 100vh;
+    min-height: 100dvh;
     background: var(--theme-color-1);
     background-image: linear-gradient(135deg, var(--theme-color-1) 0%, var(--theme-color-2) 50%, var(--theme-color-3) 100%);
     background-size: 200% 200%;
@@ -47,8 +49,16 @@ textarea {
     justify-content: center;
     padding: 24px 16px;
     position: relative;
-    overflow-x: hidden;
-    overflow-y: auto;
+    overflow-x: clip;
+    overflow-y: visible;
+}
+
+.landing-bg-effects {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
 }
 
 /* --- PERBAIKAN OVERLAY LOADER JADI MODERN (GLASSMORPHISM) --- */
@@ -2183,6 +2193,9 @@ table.dataTable td:last-child .btn {
     border-radius: 14px;
     overflow-x: auto;
     overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+    overscroll-behavior-x: contain;
 }
 
 .landing-alumni-chart-wrap::-webkit-scrollbar {
@@ -2312,9 +2325,30 @@ table.dataTable td:last-child .btn {
 @media (max-width: 991.98px) {
     #loginPage {
         align-items: flex-start;
-        padding: 20px 12px 32px 12px;
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: 20px 12px 36px 12px;
+        overflow: visible;
+        overflow-x: clip;
+        animation: none;
+        background-size: cover;
+        background-position: center;
+    }
+    .landing-bg-effects .bg-shadow {
+        animation: none;
+        filter: blur(36px);
+        opacity: 0.45;
+    }
+    .login-card {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: rgba(255, 255, 255, 0.92) !important;
+        padding: 28px 20px !important;
     }
     .landing-hero-panel {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: rgba(15, 23, 42, 0.72);
         padding: 22px 18px;
         border-radius: 22px;
     }
