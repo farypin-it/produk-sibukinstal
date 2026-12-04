@@ -1,0 +1,639 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+    <h3 class="text-secondary fw-bold m-0">Pengaturan Sistem</h3>
+    <button type="button" class="btn btn-primary fw-bold shadow-sm px-3 bg-theme border-0" onclick="bukaModalLogAktivitas()">
+        <i class="bi bi-clock-history me-1"></i> Log Aktivitas
+    </button>
+</div>
+
+<ul class="nav nav-pills mb-4" id="pills-settings" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active fw-bold px-4" data-bs-toggle="pill" data-bs-target="#tabSetIdentitas"
+            type="button"><i class="bi bi-building me-1"></i><span class="d-none d-md-inline"> Identitas Sekolah</span><span class="d-md-none">Identitas</span></button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link fw-bold px-4" data-bs-toggle="pill" data-bs-target="#tabSetLogoTema" type="button"><i
+                class="bi bi-palette me-1"></i><span class="d-none d-md-inline"> Logo &amp; Tema</span><span class="d-md-none">Logo/Tema</span></button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link fw-bold px-4" data-bs-toggle="pill" data-bs-target="#tabSetKeamanan" type="button"
+            onclick="muatTampilanKeamananAkun()"><i
+                class="bi bi-shield-lock me-1"></i><span class="d-none d-md-inline"> Keamanan Akun</span><span class="d-md-none">Keamanan</span></button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link fw-bold px-4" data-bs-toggle="pill" data-bs-target="#tabSetSOP" type="button"
+            onclick="renderSibukSOPSettings()"><i class="bi bi-journal-text me-1"></i><span class="d-none d-md-inline"> SOP &amp; Dasar Hukum</span><span class="d-md-none">SOP &amp; Hukum</span></button>
+    </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade show active" id="tabSetIdentitas" role="tabpanel">
+        <div class="row g-4">
+            <div class="col-lg-12">
+                <div class="card p-4 bg-white h-100">
+                    <h5 class="text-primary fw-bold mb-4 border-bottom pb-2">Identitas Sekolah
+                    </h5>
+                    <form onsubmit="saveSettings(event)">
+                        <div class="row g-3">
+                            <div class="col-md-6"><label class="fw-bold small">Nama
+                                    Instansi</label><input id="setInstansi" class="form-control"
+                                    placeholder="PEMERINTAH ............"></div>
+                            <div class="col-md-6"><label class="fw-bold small">OPD / Dinas
+                                    (Boleh
+                                    dikosongkan)</label><input id="setOpd" class="form-control"
+                                    placeholder="DINAS PENDIDIKAN........"></div>
+                            <div class="col-md-12"><label class="fw-bold small">Nama
+                                    Sekolah</label><input id="setNama" class="form-control">
+                            </div>
+                            <div class="col-12"><label class="fw-bold small">Alamat
+                                    Lengkap</label><textarea id="setAlamat" class="form-control" rows="2"></textarea>
+                            </div>
+                            <div class="col-md-6"><label class="fw-bold small">No. Telp
+                                    Sekolah</label><input id="setTelp" class="form-control">
+                                <small class="form-text text-muted">Nomor ini digunakan untuk WhatsApp dan telepon pada Helpdesk halaman login.</small>
+                            </div>
+                            <div class="col-md-6"><label class="fw-bold small">Email
+                                    Sekolah</label><input id="setEmail" type="email" class="form-control"
+                                    placeholder="contoh: info@sekolah.sch.id">
+                                <small class="form-text text-muted">Email publik sekolah (ditampilkan pada Kop &amp; Helpdesk).</small>
+                            </div>
+                            <div class="col-md-6"><label class="fw-bold small text-danger"><i class="bi bi-envelope-lock-fill me-1"></i>Email Pemulihan Cadangan Sekolah (Opsional)</label><input
+                                    id="setEmailPemulihan" type="email" class="form-control border-danger border-opacity-50"
+                                    placeholder="contoh: emailpribadi.admin@gmail.com">
+                                <small class="form-text text-muted">Email cadangan sekolah. Pemulihan Lupa Password kini memakai email masing-masing akun di tab Keamanan Akun.</small>
+                            </div>
+                            <div class="col-md-6"><label class="fw-bold small">Nama Admin Helpdesk</label><input
+                                    id="setNamaAdmin" class="form-control" placeholder="Nama admin sekolah"></div>
+                            <div class="col-md-6"><label class="fw-bold small">Website
+                                    Sekolah</label><input id="setWeb" class="form-control"
+                                    placeholder="contoh: sman19nusantara.sch.id"></div>
+                            <div class="col-md-6"><label class="fw-bold small">Kepala
+                                    Sekolah</label><input id="setKepsek" class="form-control">
+                            </div>
+                            <div class="col-md-6"><label class="fw-bold small">NIP Kepala
+                                    Sekolah</label><input id="setNip" class="form-control">
+                            </div>
+
+
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 mt-4 fw-bold shadow-sm bg-theme">SIMPAN
+                            PENGATURAN</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-pane fade" id="tabSetLogoTema" role="tabpanel">
+        <div class="row g-4">
+            <div class="col-lg-12">
+                <div class="card p-4 bg-white h-100">
+                    <h5 class="text-primary fw-bold mb-4 border-bottom pb-2">Logo & Tema</h5>
+                    <form onsubmit="saveSettings(event)">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="fw-bold small text-muted">Logo Instansi</label>
+                                <div class="input-group input-group-sm mt-1 shadow-sm">
+                                    <input type="file" id="file_logo_instansi" class="form-control" accept=".jpg,.jpeg,.png"
+                                        onchange="cropImage(this, 'logo_instansi')">
+                                    <button type="button" class="btn btn-outline-danger"
+                                        onclick="hapusGambarSettings('logo_instansi', 'prevLogoInstansi')"
+                                        title="Hapus Logo"><i class="bi bi-trash"></i></button>
+                                </div>
+                                <img id="prevLogoInstansi" class="settings-preview hidden">
+                                <input type="hidden" id="logo_instansi">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="fw-bold small text-muted">Logo Sekolah</label>
+                                <div class="input-group input-group-sm mt-1 shadow-sm">
+                                    <input type="file" id="file_logo_sekolah" class="form-control" accept=".jpg,.jpeg,.png"
+                                        onchange="cropImage(this, 'logo_sekolah')">
+                                    <button type="button" class="btn btn-outline-danger"
+                                        onclick="hapusGambarSettings('logo_sekolah', 'prevLogoSekolah')"
+                                        title="Hapus Logo"><i class="bi bi-trash"></i></button>
+                                </div>
+                                <img id="prevLogoSekolah" class="settings-preview hidden">
+                                <input type="hidden" id="logo_sekolah">
+                            </div>
+
+                            <div class="col-12 mt-3">
+                                <label class="fw-bold small">Warna Tema Aplikasi (Gradasi 3 Warna)</label>
+                                <div class="d-flex gap-2">
+                                    <input type="color" id="setTheme1" class="form-control form-control-color w-100"
+                                        title="Warna 1">
+                                    <input type="color" id="setTheme2" class="form-control form-control-color w-100"
+                                        title="Warna 2">
+                                    <input type="color" id="setTheme3" class="form-control form-control-color w-100"
+                                        title="Warna 3">
+                                </div>
+                            </div>
+                            <div class="col-md-6 mt-3">
+                                <label class="fw-bold small text-muted">Background Halaman
+                                    Landing</label>
+                                <div class="input-group input-group-sm mt-1 shadow-sm">
+                                    <input type="file" id="file_background_landing" class="form-control" accept=".jpg,.jpeg,.png"
+                                        onchange="cropImage(this, 'background_landing')">
+                                    <button type="button" class="btn btn-outline-danger"
+                                        onclick="hapusGambarSettings('background_landing', 'prev_bg_landing')"
+                                        title="Hapus Background"><i class="bi bi-trash"></i></button>
+                                </div>
+                                <img id="prev_bg_landing" class="settings-preview hidden">
+                                <input type="hidden" id="background_landing">
+                            </div>
+                            <div class="col-md-6 mt-3">
+                                <label class="fw-bold small text-muted">Background Halaman
+                                    Login</label>
+                                <div class="input-group input-group-sm mt-1 shadow-sm">
+                                    <input type="file" id="file_background_login" class="form-control" accept=".jpg,.jpeg,.png"
+                                        onchange="cropImage(this, 'background_login')">
+                                    <button type="button" class="btn btn-outline-danger"
+                                        onclick="hapusGambarSettings('background_login', 'prev_bg_login')"
+                                        title="Hapus Background"><i class="bi bi-trash"></i></button>
+                                </div>
+                                <img id="prev_bg_login" class="settings-preview hidden">
+                                <input type="hidden" id="background_login">
+                            </div>
+                          
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 mt-4 fw-bold shadow-sm bg-theme">SIMPAN
+                            PENGATURAN</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="tab-pane fade" id="tabSetKeamanan" role="tabpanel">
+        <div class="row g-4">
+            <div class="col-lg-12">
+                <div class="card p-4 bg-white h-100">
+                    <!-- LINK VALIDASI PUBLIK (MULTI-TENANT & TTE QR CODE) -->
+                    <div class="card p-3 mb-4 border-primary shadow-sm bg-light">
+                        <div class="d-flex align-items-center justify-content-between mb-2">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-shield-check text-primary fs-4 me-2"></i>
+                                <div>
+                                    <h6 class="fw-bold text-primary mb-0">Link Validasi Publik (Multi-tenant &amp; TTE QR Code)</h6>
+                                    <small class="text-muted" style="font-size: 0.75rem;">URL web publik tujuan scan QR Code TTE Buku Induk (agar hasil cetak versi offline maupun online dapat diverifikasi dari HP).</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <span class="input-group-text bg-white text-primary"><i class="bi bi-link-45deg"></i></span>
+                            <input type="url" id="setLinkValidasi" class="form-control" placeholder="Contoh: https://sibukinstal.web.id/?id=sman15tebo">
+                            <button type="button" class="btn btn-primary fw-bold px-3" onclick="saveLinkValidasiOnly(event)">
+                                <i class="bi bi-save me-1"></i> Simpan Link
+                            </button>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <small class="text-muted" style="font-size: 0.72rem;">
+                                *Format URL wajib diawali <code>https://</code>. Untuk sekolah multi-tenant sertakan ID seperti <code>?id=sman15tebo</code>.
+                            </small>
+                        </div>
+                    </div>
+
+                    <h5 class="text-danger fw-bold mb-3 border-bottom pb-2">Keamanan &amp; Manajemen Akun</h5>
+
+                    <!-- VERSI WEB ONLINE: TABEL KELOLA AKUN ADMIN & WAKA (MAKS 2 ADMIN + 2 WAKA = 4 AKUN) -->
+                    <div id="boxAkunOnline" class="card p-3 p-md-4 mb-4 border-danger border-opacity-25 shadow-sm bg-light">
+                        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+                            <div>
+                                <h6 class="fw-bold text-danger mb-1">
+                                    <i class="bi bi-people-fill me-1"></i> Daftar Akun Pengelola (Web Online)
+                                </h6>
+                                <small class="text-muted d-block" style="font-size: 0.78rem;">
+                                    Maksimal <b>2 akun Admin</b> dan <b>2 akun Waka Kurikulum</b> (total maksimal <b>4 akun</b>). Setiap akun wajib memiliki email masing-masing untuk fitur <i>Lupa Password</i>.
+                                </small>
+                            </div>
+                            <div class="d-flex flex-wrap align-items-center gap-2">
+                                <span id="badgeKuotaAdmin" class="badge bg-danger bg-opacity-10 text-danger border border-danger px-2 py-1">Admin: 0 / 2</span>
+                                <span id="badgeKuotaWaka" class="badge bg-success bg-opacity-10 text-success border border-success px-2 py-1">Waka: 0 / 2</span>
+                                <span id="badgeKuotaTotal" class="badge bg-primary bg-opacity-10 text-primary border border-primary px-2 py-1">Total: 0 / 4</span>
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                            <div class="small text-muted">
+                                <i class="bi bi-info-circle me-1"></i> Klik <b>Edit</b> untuk memperbarui data/password, atau <b>Tambah Akun</b> untuk menambah pengelola baru.
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button type="button" class="btn btn-sm btn-outline-secondary fw-semibold" onclick="muatDaftarAkunAdmin(true)">
+                                    <i class="bi bi-arrow-clockwise me-1"></i> Segarkan
+                                </button>
+                                <button type="button" class="btn btn-sm btn-danger fw-bold shadow-sm" onclick="bukaModalAkunAdmin('add')">
+                                    <i class="bi bi-person-plus-fill me-1"></i> Tambah Akun
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive bg-white rounded border shadow-sm">
+                            <table id="tblAkunAdmin" class="table table-hover table-sm align-middle mb-0" style="font-size: 0.86rem;">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th style="width: 45px;" class="text-center">No</th>
+                                        <th>Nama</th>
+                                        <th>Username</th>
+                                        <th>Email</th>
+                                        <th>No. HP</th>
+                                        <th style="width: 145px;">Role</th>
+                                        <th style="width: 145px;" class="text-center">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbodyAkunAdmin">
+                                    <tr>
+                                        <td colspan="7" class="text-center text-muted py-4">Memuat daftar akun pengelola...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- VERSI DESKTOP: HANYA 1 ADMIN & 1 WAKA, TERKUNCI (TIDAK BISA DIEDIT) -->
+                    <div id="boxAkunDesktop" class="card p-3 p-md-4 mb-4 border-secondary border-opacity-25 shadow-sm bg-light hidden">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                            <div>
+                                <h6 class="fw-bold text-dark mb-1">
+                                    <i class="bi bi-lock-fill text-secondary me-1"></i> Akun Aplikasi Desktop (Mode Offline)
+                                </h6>
+                                <small class="text-muted d-block" style="font-size: 0.78rem;">
+                                    Pada versi Desktop, akun dibatasi masing-masing <b>1 Admin</b> dan <b>1 Waka Kurikulum</b> serta dikunci agar tidak dapat ditambah, diubah, atau dihapus.
+                                </small>
+                            </div>
+                            <span class="badge bg-secondary bg-opacity-10 text-secondary border border-secondary px-3 py-2">
+                                <i class="bi bi-shield-lock-fill me-1"></i> Terkunci (Read-Only)
+                            </span>
+                        </div>
+                        <div class="table-responsive bg-white rounded border shadow-sm">
+                            <table class="table table-sm align-middle mb-0" style="font-size: 0.86rem;">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th style="width: 45px;" class="text-center">No</th>
+                                        <th>Nama</th>
+                                        <th>Username</th>
+                                        <th>Role</th>
+                                        <th style="width: 170px;" class="text-center">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbodyAkunDesktop">
+                                    <tr>
+                                        <td colspan="5" class="text-center text-muted py-3">Memuat info akun Desktop...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+                        <!-- NEW: Link Exec (Khusus Offline) -->
+                        <div id="boxLinkExec" class="col-md-6 hidden">
+                            <div class="card p-4 bg-white shadow-sm border h-100">
+                                <h5 class="text-primary fw-bold mb-3 border-bottom pb-2">Link Exec (Sinkronisasi)</h5>
+                                <div class="input-group input-group-sm mb-2">
+                                    <input type="text" id="inputLinkExec" class="form-control bg-light text-muted"
+                                        readonly placeholder="Loading link...">
+                                    <button class="btn btn-primary" onclick="copyLinkExec()" title="Salin Link"><i
+                                            class="bi bi-clipboard"></i></button>
+                                </div>
+                                <p class="small text-muted mb-0" style="font-size: 0.8rem; line-height: 1.2;">
+                                    *Link ini berfungsi untuk sinkronisasi, salin link exec ini dan tempelkan di kolom
+                                    sinkron.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- NEW: Force Push Offline -> Online -->
+                        <div id="boxForcePush" class="col-md-6 hidden">
+                            <div class="card p-4 bg-white shadow-sm border h-100 d-flex flex-column">
+                                <h5 class="text-danger fw-bold mb-3 border-bottom pb-2">Timpa Data Online</h5>
+                                <p class="small text-muted mb-3">Upload paksa seluruh data offline ke Spreadsheet.
+                                    <b>Hanya gunakan jika Spreadsheet web tidak sengaja terhapus/kosong!</b></p>
+                                <div class="d-grid gap-3 mt-auto">
+                                    <button onclick="doForcePush()" class="btn btn-danger fw-bold shadow-sm py-2">
+                                        <i class="bi bi-cloud-upload-fill me-2"></i> UPLOAD SEMUA DATA
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="card p-4 bg-white shadow-sm border h-100 d-flex flex-column">
+                                <h5 class="text-success fw-bold mb-3 border-bottom pb-2">Backup
+                                    &amp; Restore</h5>
+                                <p class="small text-muted mb-3">Sistem akan menduplikasi
+                                    Database saat ini dan menyimpannya di folder komputer Anda
+                                    sebagai cadangan.</p>
+                                <div class="d-grid gap-2 mt-auto">
+                                    <button onclick="doBackup()" class="btn btn-success fw-bold shadow-sm py-2">
+                                        <i class="bi bi-cloud-download me-2"></i> BACKUP
+                                        SEKARANG
+                                    </button>
+                                    <button onclick="doRestore()" class="btn btn-outline-danger fw-bold shadow-sm py-2">
+                                        <i class="bi bi-arrow-counterclockwise me-2"></i>
+                                        RESTORE DATABASE
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="card p-4 bg-white shadow-sm border h-100 d-flex flex-column">
+                                <h5 class="text-primary fw-bold mb-3 border-bottom pb-2">Audit &amp; Riwayat Aktivitas</h5>
+                                <p class="small text-muted mb-3">Pantau rekaman aktivitas login, perubahan biodata siswa, input nilai leger, cetak dokumen, hingga sinkronisasi sistem.</p>
+                                <div class="mt-auto">
+                                    <button type="button" onclick="bukaModalLogAktivitas()" class="btn btn-outline-primary fw-bold shadow-sm py-2 w-100">
+                                        <i class="bi bi-clock-history me-2"></i> LIHAT RIWAYAT LOG AKTIVITAS
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+                    <div class="tab-pane fade" id="tabSetSOP" role="tabpanel">
+                        <div class="row g-4">
+                            <div class="col-12">
+                                <div class="card p-4 bg-white shadow-sm">
+                                    <h5 class="text-primary fw-bold mb-3 border-bottom pb-2">SOP Buku Induk Siswa</h5>
+                                    <p class="small text-muted">Unggah dokumen SOP dalam format PDF. Pada aplikasi desktop, dokumen akan disimpan lokal dan ikut diunggah/diunduh saat sinkronisasi.</p>
+                                    <div class="row g-2 align-items-end">
+                                        <div class="col-md-7">
+                                            <label for="sibukSOPFile" class="form-label fw-bold small">Pilih file SOP (PDF, maks. 500 KB)</label>
+                                            <input type="file" id="sibukSOPFile" class="form-control form-control-sm" accept="application/pdf,.pdf">
+                                            <div id="sibukSOPStatus" class="small text-muted mt-2">Belum ada SOP yang tersimpan.</div>
+                                        </div>
+                                        <div class="col-md-5 d-flex flex-wrap gap-2">
+                                            <button type="button" class="btn btn-sm btn-primary" onclick="simpanSibukSOP()">
+                                                <i class="bi bi-cloud-arrow-up me-1"></i>Simpan SOP
+                                            </button>
+                                            <a class="btn btn-sm btn-outline-success"
+                                                href="./Draft_SOP_Layanan_Buku_Induk_Siswa_dan_Alumni_SiBukInSTal_Format_Resmi.docx"
+                                                download="Draft_SOP_Layanan_Buku_Induk_Siswa_dan_Alumni_SiBukInSTal_Format_Resmi.docx"
+                                                title="Unduh draf SOP dalam format Microsoft Word">
+                                                <i class="bi bi-file-earmark-word me-1"></i>Unduh Draf SOP
+                                            </a>
+                                            <button type="button" id="btnLihatSibukSOP" class="btn btn-sm btn-outline-primary d-none" onclick="bukaModalSOP()">
+                                                <i class="bi bi-eye me-1"></i>Lihat SOP
+                                            </button>
+                                            <button type="button" id="btnHapusSibukSOP" class="btn btn-sm btn-outline-danger d-none" onclick="hapusSibukSOP()">
+                                                <i class="bi bi-trash me-1"></i>Hapus
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="card p-4 bg-white shadow-sm">
+                                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 border-bottom pb-2">
+                                        <h5 class="text-primary fw-bold mb-0">Dasar Hukum SiBukInSTal</h5>
+                                        <div class="d-flex gap-2">
+                                            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="resetSibukLawList()">
+                                                <i class="bi bi-arrow-counterclockwise me-1"></i>Gunakan Daftar Awal
+                                            </button>
+                                            <button type="button" class="btn btn-sm btn-primary" onclick="bukaFormSibukLaw()">
+                                                <i class="bi bi-plus-lg me-1"></i>Tambah Regulasi
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <p class="small text-muted">Daftar awal mengacu pada kategori SiBukInSTal di SiKoBaELah. Periksa kembali status dan naskah terbaru melalui JDIH sebelum digunakan sebagai acuan resmi.</p>
+                                    <div class="table-responsive">
+                                        <table class="table table-sm table-striped align-middle sibuk-law-table">
+                                            <thead class="table-light">
+                                                <tr><th>Jenis / Nomor / Tahun</th><th>Regulasi dan keterkaitan</th><th class="text-nowrap text-center">Aksi</th></tr>
+                                            </thead>
+                                            <tbody id="tbodySibukLaw"></tbody>
+                                        </table>
+                                    </div>
+                                    <style>
+                                        .sibuk-law-table { font-size: .75rem; }
+                                        .sibuk-law-table th, .sibuk-law-table td { padding: .35rem .45rem; }
+                                        .sibuk-law-table .law-description { font-size: .72rem; line-height: 1.35; }
+                                        .sibuk-law-table .law-action { width: 1%; white-space: nowrap; }
+                                        .sibuk-law-table .law-action .btn { padding: .15rem .3rem; font-size: .72rem; }
+                                    </style>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal fade" id="modalSibukLaw" tabindex="-1" aria-labelledby="modalSibukLawTitle" aria-hidden="true">
+                    <div class="modal-dialog modal-lg modal-dialog-centered">
+                        <div class="modal-content">
+                            <form onsubmit="simpanSibukLaw(event)">
+                                <div class="modal-header">
+                                    <h5 class="modal-title fw-bold" id="modalSibukLawTitle">Tambah Dasar Hukum</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <input type="hidden" id="sibukLawIndex">
+                                    <div class="row g-3">
+                                        <div class="col-md-4"><label class="form-label small fw-bold">Jenis regulasi</label><input id="sibukLawJenis" class="form-control" required></div>
+                                        <div class="col-md-8"><label class="form-label small fw-bold">Nomor / Tahun</label><input id="sibukLawNomor" class="form-control" required></div>
+                                        <div class="col-12"><label class="form-label small fw-bold">Judul regulasi</label><input id="sibukLawJudul" class="form-control" required></div>
+                                        <div class="col-12"><label class="form-label small fw-bold">Keterkaitan dengan SiBukInSTal</label><textarea id="sibukLawKeterkaitan" class="form-control" rows="3" required></textarea></div>
+                                        <div class="col-12"><label class="form-label small fw-bold">Tautan JDIH (opsional)</label><input id="sibukLawLink" type="url" class="form-control" placeholder="https://..."></div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
+                                    <button type="submit" class="btn btn-primary">Simpan Regulasi</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MODAL RIWAYAT LOG AKTIVITAS SISTEM -->
+                <div class="modal fade" id="modalLogAktivitas" tabindex="-1" aria-labelledby="modalLogAktivitasTitle" aria-hidden="true" style="z-index: 2060;">
+                    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+                        <div class="modal-content border-0 shadow-lg" style="border-radius: 16px; overflow: hidden;">
+                            <div class="modal-header bg-theme text-white border-0 py-3 px-4">
+                                <div>
+                                    <h5 class="modal-title fw-bold mb-0" id="modalLogAktivitasTitle">
+                                        <i class="bi bi-clock-history me-2"></i>Riwayat Log Aktivitas Sistem
+                                    </h5>
+                                    <small class="text-white text-opacity-75" id="subLogAktivitasInfo">Rekaman audit aktivitas pengguna &amp; perubahan data</small>
+                                </div>
+                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                            </div>
+                            <div class="modal-body bg-light p-3 p-md-4">
+                                <div class="row g-2 mb-3">
+                                    <div class="col-4">
+                                        <div class="p-2 p-md-3 rounded-3 bg-white border shadow-sm h-100 d-flex align-items-center gap-2">
+                                            <div class="rounded-circle bg-primary bg-opacity-10 text-primary d-none d-sm-flex align-items-center justify-content-center" style="width:40px;height:40px;flex-shrink:0;">
+                                                <i class="bi bi-journal-check fs-5"></i>
+                                            </div>
+                                            <div>
+                                                <div class="text-muted" style="font-size:0.72rem;">Total Log</div>
+                                                <div class="fw-bold text-dark fs-6" id="statLogTotal">0</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="p-2 p-md-3 rounded-3 bg-white border shadow-sm h-100 d-flex align-items-center gap-2">
+                                            <div class="rounded-circle bg-success bg-opacity-10 text-success d-none d-sm-flex align-items-center justify-content-center" style="width:40px;height:40px;flex-shrink:0;">
+                                                <i class="bi bi-calendar2-check fs-5"></i>
+                                            </div>
+                                            <div>
+                                                <div class="text-muted" style="font-size:0.72rem;">Hari Ini</div>
+                                                <div class="fw-bold text-success fs-6" id="statLogHariIni">0</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="p-2 p-md-3 rounded-3 bg-white border shadow-sm h-100 d-flex align-items-center gap-2">
+                                            <div class="rounded-circle bg-info bg-opacity-10 text-info d-none d-sm-flex align-items-center justify-content-center" style="width:40px;height:40px;flex-shrink:0;">
+                                                <i class="bi bi-hdd-network fs-5"></i>
+                                            </div>
+                                            <div class="overflow-hidden">
+                                                <div class="text-muted" style="font-size:0.72rem;">Sumber Data</div>
+                                                <div class="fw-bold text-primary text-truncate" style="font-size:0.82rem;" id="statLogSumber">-</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="card p-3 bg-white border-0 shadow-sm mb-3">
+                                    <div class="row g-2 align-items-center">
+                                        <div class="col-12 col-md-5">
+                                            <div class="input-group input-group-sm">
+                                                <span class="input-group-text bg-light text-muted"><i class="bi bi-search"></i></span>
+                                                <input type="text" id="cariLogAktivitas" class="form-control" placeholder="Cari pengguna, aksi, NIS, keterangan..." oninput="filterTabelLogAktivitas()">
+                                            </div>
+                                        </div>
+                                        <div class="col-7 col-md-4">
+                                            <select id="filterKategoriLog" class="form-select form-select-sm" onchange="filterTabelLogAktivitas()">
+                                                <option value="">Semua Kategori Aktivitas</option>
+                                                <option value="Autentikasi">Autentikasi / Login</option>
+                                                <option value="Data Siswa & Alumni">Data Siswa &amp; Alumni</option>
+                                                <option value="Nilai & Leger">Nilai &amp; Leger</option>
+                                                <option value="Cetak & Dokumen">Cetak &amp; Dokumen</option>
+                                                <option value="Pengaturan & Akun">Pengaturan &amp; Akun</option>
+                                                <option value="SPMB / Daftar Ulang">SPMB / Daftar Ulang</option>
+                                                <option value="Backup & Sinkronisasi">Backup &amp; Sinkronisasi</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-5 col-md-3 d-flex justify-content-end gap-1">
+                                            <button type="button" class="btn btn-sm btn-outline-primary fw-bold" onclick="muatLogAktivitas(true)" title="Muat Ulang Log">
+                                                <i class="bi bi-arrow-clockwise"></i> <span class="d-none d-lg-inline">Segarkan</span>
+                                            </button>
+                                            <button type="button" class="btn btn-sm btn-outline-success fw-bold" onclick="eksporLogAktivitasCSV()" title="Unduh CSV">
+                                                <i class="bi bi-download"></i> <span class="d-none d-lg-inline">CSV</span>
+                                            </button>
+                                            <button type="button" class="btn btn-sm btn-outline-danger fw-bold" onclick="hapusSemuaLogAktivitas()" title="Bersihkan Riwayat Log">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="card bg-white border-0 shadow-sm mb-0">
+                                    <div class="table-responsive" style="max-height: 52vh; overflow-y: auto;">
+                                        <table class="table table-hover table-sm align-middle mb-0" style="font-size: 0.84rem;">
+                                            <thead class="table-light" style="position: sticky; top: 0; z-index: 3;">
+                                                <tr>
+                                                    <th style="width: 165px;">Waktu</th>
+                                                    <th style="width: 150px;">Pengguna</th>
+                                                    <th style="width: 155px;">Kategori</th>
+                                                    <th style="width: 190px;">Aktivitas</th>
+                                                    <th>Rincian Keterangan</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="tbodyLogAktivitas">
+                                                <tr><td colspan="5" class="text-center text-muted py-4">Memuat riwayat aktivitas...</td></tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer bg-white py-2 px-4 d-flex justify-content-between align-items-center">
+                                <small class="text-muted" id="lblJumlahTampilLog">Menampilkan 0 riwayat</small>
+                                <button type="button" class="btn btn-secondary btn-sm px-4 fw-bold" data-bs-dismiss="modal">Tutup</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MODAL TAMBAH / EDIT AKUN ADMIN & WAKA (WEB ONLINE) -->
+                <div class="modal fade" id="modalAkunAdmin" tabindex="-1" aria-labelledby="lblModalAkunAdmin" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content border-0 shadow-lg">
+                            <form id="formAkunAdmin" onsubmit="simpanAkunAdmin(event)">
+                                <input type="hidden" id="akunMode" value="add">
+                                <input type="hidden" id="akunOrigUsername" value="">
+                                <div class="modal-header bg-danger text-white">
+                                    <h5 class="modal-title fw-bold" id="lblModalAkunAdmin">
+                                        <i class="bi bi-person-plus-fill me-2"></i>Tambah Akun Pengelola
+                                    </h5>
+                                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                                </div>
+                                <div class="modal-body p-4 bg-light">
+                                    <div class="mb-3">
+                                        <label for="akunRole" class="form-label small fw-bold">Peran (Role)</label>
+                                        <select id="akunRole" class="form-select" onchange="updateHintKuotaModalAkun_()" required>
+                                            <option value="admin">Administrator (Admin)</option>
+                                            <option value="wakakurikulum">Waka Kurikulum</option>
+                                        </select>
+                                        <small id="akunRoleQuotaHint" class="d-block mt-1"></small>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="akunNama" class="form-label small fw-bold">Nama Admin / Pengguna</label>
+                                        <input type="text" id="akunNama" class="form-control" placeholder="Contoh: Operator Sekolah / Nama Lengkap" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="akunUsername" class="form-label small fw-bold">Username</label>
+                                        <input type="text" id="akunUsername" class="form-control" placeholder="Contoh: admin2 (tanpa spasi)" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="akunEmail" class="form-label small fw-bold">Email</label>
+                                        <input type="email" id="akunEmail" class="form-control" placeholder="Contoh: nama@gmail.com" required>
+                                        <small class="form-text text-muted">Wajib diisi. Digunakan untuk menerima link reset saat lupa password.</small>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="akunNoHp" class="form-label small fw-bold">No. HP</label>
+                                        <input type="tel" id="akunNoHp" class="form-control" placeholder="Contoh: 081234567890">
+                                    </div>
+                                    <div class="mb-1">
+                                        <label for="akunPassword" class="form-label small fw-bold">Password</label>
+                                        <div class="input-group">
+                                            <input type="password" id="akunPassword" class="form-control" placeholder="Minimal 6 karakter" autocomplete="new-password">
+                                            <button type="button" class="input-group-text bg-white" id="btnToggleAkunPass"
+                                                onclick="togglePass('akunPassword', this.querySelector('i'))"
+                                                title="Tampilkan / Sembunyikan Password" style="cursor:pointer">
+                                                <i class="bi bi-eye-slash"></i>
+                                            </button>
+                                        </div>
+                                        <small id="akunPasswordHint" class="form-text text-muted"></small>
+                                    </div>
+                                </div>
+                                <div class="modal-footer bg-white">
+                                    <button type="button" class="btn btn-light border fw-semibold" data-bs-dismiss="modal">Batal</button>
+                                    <button type="submit" id="btnSimpanAkunAdmin" class="btn btn-danger fw-bold px-4">
+                                        <i class="bi bi-save me-1"></i> Simpan Akun
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+<!--
+<button id="btnChatbot" class="btn btn-primary rounded-circle shadow-lg" style="position: fixed; bottom: 30px; left: 30px; width: 60px; height: 60px; z-index: 9999; display: flex; align-items: center; justify-content: center;" onclick="$('#chatWindow').toggleClass('hidden')">
+    <i class="bi bi-robot fs-3"></i>
+</button> 
+
+<div id="chatWindow" class="card shadow-lg hidden" style="position: fixed; bottom: 100px; left: 30px; width: 350px; max-width: 90vw; height: 450px; z-index: 9999; display: flex; flex-direction: column;">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+        <span class="fw-bold"><i class="bi bi-robot"></i> Asisten Data AI</span>
+        <button class="btn-close btn-close-white" onclick="$('#chatWindow').addClass('hidden')"></button>
+    </div>
+    <div id="chatBody" class="card-body bg-light" style="overflow-y: auto; flex-grow: 1;">
+        <div class="mb-2 text-start"><span class="badge bg-secondary p-2 rounded-3 text-wrap text-start" style="max-width: 80%; line-height: 1.4;">Halo! Aku asisten AI-mu. Ada yang ingin dicari tentang data siswa kita hari ini?</span></div>
+    </div>
+    <div class="card-footer bg-white">
+        <div class="input-group">
+            <input type="text" id="chatInput" class="form-control" placeholder="Ketik pertanyaan..." onkeypress="if(event.key === 'Enter') kirimChat()">
+            <button class="btn btn-primary" onclick="kirimChat()"><i class="bi bi-send"></i></button>
+        </div>
+    </div>
+</div> -->

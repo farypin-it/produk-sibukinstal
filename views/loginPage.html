@@ -1,0 +1,230 @@
+<div class="bg-shadow shadow1"></div>
+<div class="bg-shadow shadow2"></div>
+
+<div class="landing-split-wrapper">
+    <div class="row g-4 align-items-center justify-content-center w-100 m-0">
+
+        <!-- KOLOM KIRI DI DESKTOP / BAWAH DI HP: PANEL IDENTITAS SEKOLAH & REKAP SISWA / ALUMNI -->
+        <div class="col-12 col-lg-7 order-2 order-lg-1 px-0 px-sm-2">
+            <div class="landing-hero-panel animate__animated animate__fadeInLeft" id="panelHeroLanding">
+                <div class="landing-hero-header">
+                    <div class="landing-hero-logos" id="wrapHeroLogos">
+                        <img id="heroLogoInstansi" class="hero-brand-logo hidden" alt="Logo Instansi">
+                        <img id="heroLogoSekolah" class="hero-brand-logo hidden" style="animation-delay: 0.5s;" alt="Logo Sekolah">
+                        <img id="heroLogoFallback" src="./icon.png" class="hero-brand-logo" alt="Logo Aplikasi">
+                    </div>
+                    <div class="landing-hero-titles">
+                        <div class="landing-hero-pill mb-2">
+                            <i class="bi bi-patch-check-fill me-1"></i> Sistem Buku Induk Siswa Digital
+                        </div>
+                        <div class="landing-hero-instansi" id="lblInstansiHero">PEMERINTAH PROVINSI / KABUPATEN</div>
+                        <div class="landing-hero-opd hidden" id="lblOpdHero"></div>
+                        <h2 class="landing-hero-sekolah mb-1" id="lblSekolahHero">NAMA SATUAN PENDIDIKAN</h2>
+                        <div class="landing-hero-alamat hidden" id="lblAlamatHero">
+                            <i class="bi bi-geo-alt-fill me-1"></i><span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="landing-hero-divider"></div>
+
+                <!-- KARTU REKAP JUMLAH UTAMA (CUKUP 3 KOTAK: AKTIF, ALUMNI, TOTAL) -->
+                <div class="row g-2 g-sm-3 mb-3">
+                    <div class="col-4">
+                        <div class="landing-stat-card stat-aktif">
+                            <div class="landing-stat-icon">
+                                <i class="bi bi-person-check-fill"></i>
+                            </div>
+                            <div class="landing-stat-body">
+                                <div class="landing-stat-value" id="statLandingAktif">0</div>
+                                <div class="landing-stat-label">Siswa Aktif</div>
+                                <div class="landing-stat-sub" id="subLandingRombel">Peserta didik aktif</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="landing-stat-card stat-lulus">
+                            <div class="landing-stat-icon">
+                                <i class="bi bi-mortarboard-fill"></i>
+                            </div>
+                            <div class="landing-stat-body">
+                                <div class="landing-stat-value" id="statLandingLulus">0</div>
+                                <div class="landing-stat-label">Alumni</div>
+                                <div class="landing-stat-sub" id="subLandingAngkatan">Siswa lulus</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="landing-stat-card stat-total">
+                            <div class="landing-stat-icon">
+                                <i class="bi bi-journal-bookmark-fill"></i>
+                            </div>
+                            <div class="landing-stat-body">
+                                <div class="landing-stat-value" id="statLandingTotal">0</div>
+                                <div class="landing-stat-label">Total</div>
+                                <div class="landing-stat-sub">Data buku induk</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GRAFIK SEBARAN ALUMNI PER TAHUN LULUS (VISUAL TANPA ANGKA) -->
+                <div class="landing-alumni-box">
+                    <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-1">
+                        <div class="fw-bold landing-alumni-title">
+                            <i class="bi bi-bar-chart-line-fill me-1"></i> Grafik Sebaran Alumni per Tahun Lulus
+                        </div>
+                        <span class="badge rounded-pill landing-alumni-badge" id="badgeTotalAngkatanLanding">Tren Angkatan</span>
+                    </div>
+                    <div class="landing-alumni-chart-wrap" id="listLandingAlumniTahun">
+                        <div class="landing-alumni-empty">
+                            <span class="spinner-border spinner-border-sm me-2"></span>Menyiapkan grafik alumni...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- KOLOM KANAN DI DESKTOP / ATAS DI HP: KOTAK LANDING & KOTAK LOGIN SEPERTI SEKARANG -->
+        <div class="col-12 col-lg-5 order-1 order-lg-2 px-0 px-sm-2 d-flex justify-content-center">
+            <div class="w-100 d-flex justify-content-center">
+                <div class="login-card animate__animated animate__zoomIn" id="viewLanding">
+                    <div class="text-center mb-4">
+                        <div class="d-flex justify-content-center gap-3 mb-3">
+                            <img id="landingLogoInstansi" class="floating-logo hidden">
+                            <img id="landingLogoSekolah" class="floating-logo hidden" style="animation-delay: 0.5s;">
+                        </div>
+                        <h6 class="text-uppercase fw-bold text-secondary mb-0 small" id="lblInstansiLanding">PEMERINTAH...</h6>
+                        <h5 class="text-uppercase fw-bold text-dark mb-4" id="lblSekolahLanding">NAMA SEKOLAH</h5>
+
+                        <img src="./icon.png" style="height: 80px;" class="mb-2">
+                        <h4 class="fw-bold text-primary mb-1">SiBuk InSTal</h4>
+                        <span class="text-muted small d-block mb-3">Sistem Buku Induk Siswa Digital</span>
+                        <div class="mb-4">
+                            <span
+                                class="badge bg-danger bg-opacity-10 text-danger border border-danger rounded-pill px-3 py-2 shadow-sm"
+                                style="letter-spacing: 1px; font-size: 0.75rem;">
+                                <i class="bi bi-cloud-sync-fill me-1"></i> HYBRID Version
+                            </span>
+                        </div>
+                        <button class="btn btn-primary w-100 rounded-pill py-3 fw-bold shadow-lg btn-melayang bg-theme"
+                            onclick="pindahKeLogin()">
+                            MASUK SISTEM <i class="bi bi-arrow-right-circle ms-1"></i>
+                        </button>
+                    </div>
+                    <div class="text-center mt-4 mb-2 small text-secondary" style="width: 100%;">
+                        &copy; <span id="yearAppLanding"></span> SiBuk InSTal <span id="footSchoolLanding" class="fw-bold"></span>. Hak
+                        Cipta Dilindungi.<br>
+                        <a href="javascript:void(0)" onclick="$('#mdlPrivacy').modal('show')"
+                            class="text-decoration-none text-primary fw-bold" style="font-size: 11px;">Kebijakan Privasi</a> &bull;
+                        Created by: <a href='https://www.sman15tebo.sch.id' rel='dofollow'
+                            style='color:blue; font-size: 11px;'>Pariyanto</a><br>
+                        <span class="text-muted fw-bold" style="font-size: 10px;">App Version : 3.26.10</span>
+                    </div>
+                </div>
+
+                <div class="login-card position-relative hidden" id="viewLogin">
+                    <button class="btn btn-sm btn-light border shadow-sm position-absolute" style="top: 15px; left: 15px;"
+                        onclick="kembaliKeLanding()">
+                        <i class="bi bi-arrow-left"></i> Kembali
+                    </button>
+
+                    <div class="text-center mb-4 mt-4">
+                        <img src="./icon.png" style="height: 70px;" class="mb-2">
+                        <h5 class="text-uppercase text-dark mb-0">Halaman Login Admin</h5>
+                        <span class="text-muted small">Masukkan Username Anda</span>
+                    </div>
+
+                    <form onsubmit="doLogin(event)">
+                        <div class="form-floating mb-3">
+                            <input id="u" class="form-control rounded-pill px-4" placeholder="Username" required>
+                            <label class="px-4">Username</label>
+                        </div>
+                        <div class="form-floating mb-1 position-relative">
+                            <input type="password" id="p" class="form-control rounded-pill px-4" placeholder="Password"
+                                style="padding-right: 50px;" required>
+                            <label class="px-4">Password</label>
+                            <i class="bi bi-eye-slash" onclick="togglePass('p', this)"
+                                style="position: absolute; right: 20px; top: 50%; transform: translateY(-50%); cursor: pointer; font-size: 1.2rem; z-index: 10; color: #6c757d;"></i>
+                        </div>
+
+                        <div class="text-end mb-3 px-2" id="wrapLupaPassOnline">
+                            <a href="javascript:void(0)" class="small text-decoration-none fw-bold text-primary"
+                                onclick="bukaDialogLupaPasswordAdmin()">
+                                <i class="bi bi-key-fill me-1"></i>Lupa Password?
+                            </a>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 rounded-pill py-3 fw-bold shadow-sm bg-theme mb-2">MASUK
+                            APLIKASI</button>
+                    </form>
+
+                    <div class="d-flex gap-2 mt-2">
+                        <button type="button" class="btn btn-sm btn-sop-login flex-fill" onclick="bukaModalSOP()">
+                            <i class="bi bi-journal-text me-1"></i>SOP
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-success flex-fill" onclick="bukaHelpdesk()">
+                            <i class="bi bi-headset me-1"></i>Helpdesk
+                        </button>
+                    </div>
+                </div>
+
+                <!-- HALAMAN KHUSUS UBAH PASSWORD BARU ADMIN (TERBUKA SAAT LINK DI EMAIL PEMULIHAN DIKLIK) -->
+                <div class="login-card position-relative hidden" id="viewResetPassAdmin">
+                    <div class="text-center mb-3 mt-1">
+                        <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary bg-opacity-10 text-primary mb-2" style="width: 60px; height: 60px;">
+                            <i class="bi bi-shield-lock-fill fs-2"></i>
+                        </div>
+                        <h5 class="text-uppercase fw-bold text-dark mb-1">Buat Password Baru</h5>
+                        <span class="badge bg-primary rounded-pill px-3 py-1 mb-1" id="lblRoleResetAdmin">Administrator Utama</span>
+                        <div class="small fw-semibold text-primary mt-1" id="lblUsernameResetAdmin"></div>
+                        <small class="text-muted d-block mt-1" style="font-size: 0.78rem;">Masukkan password baru minimal 6 karakter untuk akun Anda.</small>
+                    </div>
+
+                    <form onsubmit="submitPasswordBaruAdmin(event)">
+                        <input type="hidden" id="hdnResetAdminToken" value="">
+                        <input type="hidden" id="hdnResetAdminRole" value="admin">
+                        <input type="hidden" id="hdnResetAdminUsername" value="">
+
+                        <div class="form-floating mb-3 position-relative">
+                            <input type="password" id="newPassAdminReset" class="form-control rounded-pill px-4" placeholder="Password Baru" minlength="6" style="padding-right: 50px;" required>
+                            <label class="px-4">Password Baru</label>
+                            <i class="bi bi-eye-slash" onclick="togglePass('newPassAdminReset', this)"
+                                style="position: absolute; right: 20px; top: 50%; transform: translateY(-50%); cursor: pointer; font-size: 1.2rem; z-index: 10; color: #6c757d;"></i>
+                        </div>
+
+                        <div class="form-floating mb-3 position-relative">
+                            <input type="password" id="confPassAdminReset" class="form-control rounded-pill px-4" placeholder="Ulangi Password Baru" minlength="6" style="padding-right: 50px;" required>
+                            <label class="px-4">Ulangi Password Baru</label>
+                            <i class="bi bi-eye-slash" onclick="togglePass('confPassAdminReset', this)"
+                                style="position: absolute; right: 20px; top: 50%; transform: translateY(-50%); cursor: pointer; font-size: 1.2rem; z-index: 10; color: #6c757d;"></i>
+                        </div>
+
+                        <button type="submit" id="btnSubmitResetAdmin" class="btn btn-primary w-100 rounded-pill py-3 fw-bold shadow-sm bg-theme mb-2">
+                            <i class="bi bi-check-circle-fill me-1"></i> SIMPAN PASSWORD BARU
+                        </button>
+                        <button type="button" class="btn btn-sm btn-light border w-100 rounded-pill py-2 fw-semibold text-secondary" onclick="batalResetPasswordAdmin()">
+                            Batal &amp; Kembali ke Login
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="modal fade" id="modalSOPLogin" tabindex="-1" aria-labelledby="modalSOPLoginTitle" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold" id="modalSOPLoginTitle">SOP SiBuk InSTal</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            </div>
+            <div class="modal-body p-0">
+                <iframe id="frameSOPLogin" src="about:blank" title="Dokumen SOP SiBuk InSTal"
+                    style="width:100%;height:75vh;border:0"></iframe>
+            </div>
+        </div>
+    </div>
+</div>
