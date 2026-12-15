@@ -4,7 +4,7 @@
 
 // 1. Buat "Buku Alamat" untuk masing-masing sekolah
 const tenantConfig = {
-    "demo": "https://script.google.com/macros/s/AKfycbyfNXMoC89bUeloyLiJMmN34pCKZFIYC-cF-zA4IP1eqTKZj8GzuiSI3lLhM5fYPS_7/exec",
+    "sekolahdigital": "https://script.google.com/macros/s/AKfycbym8HhjEmCIzUFuKbOESuD7y_p4XzW1SetRIZi8rKV73Ym0fbS7F-w0xI9NS_8IrEJCbA/exec",
     "sman15tebo": "https://script.google.com/macros/s/AKfycbwIBecBNAosHeM88N8tzdKxMFZFr7wN89Wfb1fB6B-6sZ2AJ_C2VQncJV1lmsLo72qQ/exec",
 
     "smkn1kotaternate": "https://script.google.com/macros/s/AKfycbyDL_fJqlLCZ5xe3zZ0ZJyjhzuMNCzKvGlLa-9a-yPEfVK9bJmXC3ujW5JEXlZP-CSz/exec",
