@@ -4,8 +4,8 @@
 
 // 1. Buat "Buku Alamat" untuk masing-masing sekolah
 const tenantConfig = {
-    "sekolahdigital": "https://script.google.com/macros/s/AKfycbym8HhjEmCIzUFuKbOESuD7y_p4XzW1SetRIZi8rKV73Ym0fbS7F-w0xI9NS_8IrEJCbA/exec",
-    "sman15tebo": "https://script.google.com/macros/s/AKfycbwIBecBNAosHeM88N8tzdKxMFZFr7wN89Wfb1fB6B-6sZ2AJ_C2VQncJV1lmsLo72qQ/exec",
+    "sekolahdigital": "https://script.google.com/macros/s/AKfycbxxbiB3UylHGf_mzeQXbJ0gbHT25p_UQsHtbczftCXeQdFR2yJlPXRhRlv_926M4zGh0w/exec",
+    "sman15tebo": "https://script.google.com/macros/s/AKfycby5PVY4y0xvlQfN7IyOg_vayzuyVGJGL1WQD396KLezGfNmsbz3ZqnASyT_tmEVj7BEvw/exec",
 
     "smkn1kotaternate": "https://script.google.com/macros/s/AKfycbyDL_fJqlLCZ5xe3zZ0ZJyjhzuMNCzKvGlLa-9a-yPEfVK9bJmXC3ujW5JEXlZP-CSz/exec",
     "sman1tebo": "https://script.google.com/macros/s/AKfycbzryQD4yzMj-2aUbmfaxpJRg0qR6tCdtCxfz8fL0P3HfOQ2I015dWTfwAWEWGzi439gfg/exec",
@@ -15,7 +15,7 @@ const tenantConfig = {
     "sman19tebo": "https://script.google.com/macros/s/AKfycbwfO7WrgsCiGU9693fpsbiczVeSxHV1jdzp49jXOSsFXCW4b3S1RFq_yiSBV3_em0A9/exec",
     "smkn1tebo": "https://script.google.com/macros/s/AKfycbzkaaaNT9z__nnK4pzvTLPUppRUzTqx-geobRvzuXCCudqFZsWwxXdPR4ngwdQWdPjc/exec",
     "smkn2tebo": "https://script.google.com/macros/s/AKfycbzlckDXPe_bod-KkVPJ6ir1N_Mi1gwVH_WQL87yZLzcZNBpIqXDF_dKMf-4EYE6xizg/exec",
-    "smkn4tebo": "https://",
+    "smkn4tebo": "https://script.google.com/macros/s/AKfycbxQA9gDIaQ-h7Ck8_OCYdwFotFHk11LpceKwzthNl1IplLCPbrA90Imh1nc2FyJmqE/exec",
     "slbntebo": "https://",
     "sekolah1..": ""
     // Tambahkan sekolah lain di sini sesuai kebutuhan
