@@ -16,7 +16,7 @@ const tenantConfig = {
     "smkn1tebo": "https://script.google.com/macros/s/AKfycbzkaaaNT9z__nnK4pzvTLPUppRUzTqx-geobRvzuXCCudqFZsWwxXdPR4ngwdQWdPjc/exec",
     "smkn2tebo": "https://script.google.com/macros/s/AKfycbzlckDXPe_bod-KkVPJ6ir1N_Mi1gwVH_WQL87yZLzcZNBpIqXDF_dKMf-4EYE6xizg/exec",
     "smkn4tebo": "https://script.google.com/macros/s/AKfycbxQA9gDIaQ-h7Ck8_OCYdwFotFHk11LpceKwzthNl1IplLCPbrA90Imh1nc2FyJmqE/exec",
-    "slbntebo": "https://",
+    "slbntebo": "https://script.google.com/macros/s/AKfycbzym3yJb7bSy0MRWjQ_GbfRwM_LD2LLYrwBaa3tCz8BsQ0PYUOZD5fpVnfsuG3acZ6xzQ/exec",
     "sekolah1..": ""
     // Tambahkan sekolah lain di sini sesuai kebutuhan
 };
